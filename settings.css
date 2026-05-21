@@ -1,0 +1,27 @@
+.shop-content {
+    background: linear-gradient(135deg, #1a1a1a, #4a3c00); /* Градиент в золото */
+    color: white;
+    padding: 20px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid gold;
+}
+
+.offer-card {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+#buy-btn {
+    background: gold;
+    color: black;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+#buy-btn:hover { transform: scale(1.05); }

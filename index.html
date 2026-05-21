@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI generate | Вход</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { 
+            background: #121212; /* Сразу темная тема, бро */
+            height: 100vh; display: flex; align-items: center; justify-content: center; color: white;
+        }
+        .auth-card {
+            background: #1e1e1e; padding: 40px; border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 350px; text-align: center;
+        }
+        h2 { font-weight: 300; letter-spacing: 2px; margin-bottom: 30px; text-transform: uppercase; font-size: 18px; }
+        input {
+            width: 100%; padding: 12px; margin-bottom: 15px; border-radius: 10px;
+            border: 1px solid #333; background: #2a2a2a; color: white; outline: none;
+        }
+        .btn {
+            width: 100%; padding: 12px; border: none; border-radius: 10px;
+            background: #007bff; color: white; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .btn:hover { background: #0056b3; transform: scale(1.02); }
+        .toggle-link { margin-top: 15px; display: block; color: #888; font-size: 13px; text-decoration: none; }
+    </style>
+</head>
+<body>
+    
+
+<div class="auth-card">
+    <h2 id="authTitle">Вход в систему</h2>
+    <input type="text" id="username" placeholder="Логин ( придумай имя)">
+    <input type="password" id="password" placeholder="Пароль">
+    <button class="btn" onclick="handleAuth()" id="authBtn">Войти</button>
+    <a href="#" class="toggle-link" onclick="toggleMode()" id="toggleLink">Нет аккаунта? Регистрация</a>
+</div>
+
+<script>
+    let isLogin = true;
+
+    function toggleMode() {
+        isLogin = !isLogin;
+        document.getElementById('authTitle').innerText = isLogin ? 'Вход в систему' : 'Регистрация';
+        document.getElementById('authBtn').innerText = isLogin ? 'Войти' : 'Создать аккаунт';
+        document.getElementById('toggleLink').innerText = isLogin ? 'Нет аккаунта? Регистрация' : 'Уже есть аккаунт? Войти';
+    }
+
+    function handleAuth() {
+        const u = document.getElementById('username').value.trim();
+        const p = document.getElementById('password').value.trim();
+
+        if(!u || !p) return alert(" заполни поля!");
+
+        let users = JSON.parse(localStorage.getItem('mf_users')) || {};
+
+        if (isLogin) {
+            // ЛОГИКА ВХОДА
+            if (users[u] && users[u] === p) {
+                localStorage.setItem('currentUser', u);
+                window.location.href = 'app.html'; // Кидаем в чат
+            } else {
+                alert("Ошибка! Либо пароль кривой, либо юзера нет");
+            }
+        } else {
+            // ЛОГИКА РЕГИСТРАЦИИ
+            if (users[u]) return alert("Бро, такой ник уже занят!");
+            users[u] = p;
+            localStorage.setItem('mf_users', JSON.stringify(users));
+            alert("Теперь логинься ");
+            toggleMode();
+        }
+    }
+</script>
+
+</body>
+</html>
